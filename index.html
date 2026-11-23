@@ -18,6 +18,7 @@
 <a href="#about">About</a>
 <a href="#skills">Skills</a>
 <a href="#projects">Projects</a>
+<a href="#resume">Resume</a>
 <a href="#contact">Contact</a>
 </div>
 </nav>
@@ -103,12 +104,104 @@
 </div>
 </section>
 
+<section id="resume" class="reveal">
+<h2><span class="num">04</span>Resume</h2>
+<p>Technology intern at i.c.stars (Cycle 60) building skills in SQL, Python, GitHub, and Agile development. I bring experience in peer recovery support, automotive services, and hospitality, with strengths in client support, crisis de-escalation, confidential documentation, and safety compliance. Calm under pressure and a clear communicator.</p>
+<div class="cta">
+<a href="Myles_Lee_Resume.pdf" class="btn primary" download>⬇ Download resume (PDF)</a>
+<a href="https://www.linkedin.com/in/myles-lee-b1b936316" class="btn ghost" target="_blank" rel="noopener">LinkedIn ↗</a>
+</div>
+
+<h3 class="resume-heading">Experience</h3>
+<ol class="timeline">
+<li class="job">
+<div class="job-head">
+<h4>Technology Intern, Cycle 60 <span>· i.c.stars</span></h4>
+<p class="job-meta">Chicago, IL · Aug 2026 – Present</p>
+</div>
+<ul>
+<li>Take part in a competitive, full-time immersive technology and leadership program</li>
+<li>Build Follow Thru, a data organization app for a healthcare client, on an Agile team using SQL, Python, and GitHub</li>
+<li>Strengthen public speaking, client communication, and team leadership skills</li>
+</ul>
+</li>
+<li class="job">
+<div class="job-head">
+<h4>Delta Technician <span>· Delta Sonic</span></h4>
+<p class="job-meta">Feb 2026 – Aug 2026</p>
+</div>
+<ul>
+<li>Washed and detailed about 1,000 vehicles to company quality standards</li>
+<li>Operated pressure-washing equipment to remove debris safely and efficiently</li>
+<li>Followed chemical and equipment safety procedures during high-volume periods</li>
+</ul>
+</li>
+<li class="job">
+<div class="job-head">
+<h4>Recovery Coach <span>· South Suburban Council on Alcoholism &amp; Substance Abuse</span></h4>
+<p class="job-meta">Jun 2024 – Jul 2025</p>
+</div>
+<ul>
+<li>Supported about 30 clients in early recovery through goal setting and progress tracking</li>
+<li>Coordinated client referrals to housing, health, and employment resources</li>
+<li>De-escalated crises, distributed medication, and maintained HIPAA-compliant records</li>
+</ul>
+</li>
+<li class="job">
+<div class="job-head">
+<h4>Busser <span>· Flossmoor Station Restaurant &amp; Brewery</span></h4>
+<p class="job-meta">Jul 2021 – Aug 2022</p>
+</div>
+<ul>
+<li>Welcomed guests with a friendly, professional demeanor</li>
+<li>Reset tables between guests to reduce wait times and increase table turnover</li>
+<li>Restocked supplies to keep front- and back-of-house operations running smoothly</li>
+</ul>
+</li>
+<li class="job">
+<div class="job-head">
+<h4>Volunteer Event Production Assistant <span>· DJ &amp; Film Events (Family Business)</span></h4>
+<p class="job-meta">2021 – Present</p>
+</div>
+<ul>
+<li>Set up and test speakers and stage lighting for events 1–2 times per month</li>
+</ul>
+</li>
+</ol>
+
+<div class="resume-cols">
+<div class="skill-group">
+<h3>Education</h3>
+<ul class="edu">
+<li><strong>Southern Illinois University</strong><br>Carbondale, IL · Aug 2023 – Mar 2024<br>Completed undergraduate coursework</li>
+<li><strong>Homewood-Flossmoor High School</strong><br>Flossmoor, IL · Graduated Jun 2023</li>
+</ul>
+</div>
+<div class="skill-group">
+<h3>Technical Skills</h3>
+<ul class="chips">
+<li>SQL</li><li>Python</li><li>Visual Studio Code</li><li>Git</li><li>GitHub</li><li>Version Control</li><li>Agile</li><li>Scrum</li>
+</ul>
+<h3 class="sub">Client &amp; Professional</h3>
+<ul class="chips">
+<li>Client Support</li><li>Crisis De-escalation</li><li>HIPAA Confidentiality</li><li>Case Documentation</li><li>Communication</li><li>Teamwork</li><li>Time Management</li><li>Problem Solving</li>
+</ul>
+</div>
+</div>
+</section>
+
 <section id="contact" class="reveal">
-<h2><span class="num">04</span>Contact</h2>
+<h2><span class="num">05</span>Contact</h2>
+<div class="contact-grid">
+<div>
 <p>I'm always open to connecting, whether it's about opportunities, projects or just talking tech.</p>
 <div class="contact-links">
-<a href="mailto:mylee@icstars.org" class="btn primary">✉ mylee@icstars.org</a>
+<a href="mailto:mylee@icstars.org" class="btn primary email-btn" data-email="mylee@icstars.org">✉ mylee@icstars.org</a>
+<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mylee@icstars.org" class="btn ghost" target="_blank" rel="noopener">Email via Gmail ↗</a>
 <a href="https://github.com/mylee-code" class="btn ghost" target="_blank" rel="noopener">GitHub ↗</a>
+</div>
+</div>
+<img class="contact-photo" src="images/headshot.jpg" alt="Myles Lee, professional headshot" width="600" height="900" loading="lazy" onerror="this.remove();">
 </div>
 </section>
 </main>
@@ -126,6 +219,35 @@ if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target
 });
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+// Email button: open the mail app AND copy the address, in case no mail app is set up
+document.querySelectorAll('.email-btn').forEach((btn) => {
+const label = btn.textContent;
+const done = () => {
+btn.textContent = '✓ Email copied!';
+setTimeout(() => { btn.textContent = label; }, 2000);
+};
+// Older/stricter browsers: copy through a hidden text box
+const fallbackCopy = () => {
+const box = document.createElement('textarea');
+box.value = btn.dataset.email;
+box.style.position = 'fixed';
+box.style.opacity = '0';
+document.body.appendChild(box);
+box.select();
+let ok = false;
+try { ok = document.execCommand('copy'); } catch (e) {}
+box.remove();
+if (ok) done();
+};
+btn.addEventListener('click', () => {
+if (navigator.clipboard && window.isSecureContext) {
+navigator.clipboard.writeText(btn.dataset.email).then(done).catch(fallbackCopy);
+} else {
+fallbackCopy();
+}
+});
+});
 
 // Skill chips: click to show a description, click again to hide
 document.querySelectorAll('.skill-group').forEach((group) => {
