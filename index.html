@@ -52,6 +52,16 @@
 <figcaption>Checking out vintage aircraft engines up close.</figcaption>
 </figure>
 </div>
+<div class="about-gallery">
+<figure style="flex: 1.327">
+<img src="images/icstars-working.jpg" alt="Myles working on a laptop in the i.c.stars classroom" width="900" height="678" loading="lazy">
+<figcaption>Heads down on a project at i.c.stars.</figcaption>
+</figure>
+<figure style="flex: 0.75">
+<img src="images/icstars-group.jpg" alt="Myles in a shirt and tie with two others in front of the i.c.stars banner" width="900" height="1200" loading="lazy">
+<figcaption>Suited up at i.c.stars.</figcaption>
+</figure>
+</div>
 </section>
 
 <section id="skills" class="reveal">
@@ -83,9 +93,12 @@
 <section id="projects" class="reveal">
 <h2><span class="num">03</span>Projects</h2>
 <div class="project-grid">
-<article class="project">
+<article class="project has-video" data-video="video-marine-rescue">
+<div class="play-wrap">
 <img class="project-img" src="images/film.jpg" alt="A frame from my stop-motion short film: two building-block figures facing off" width="600" height="320" loading="lazy" onerror="this.onerror=null;this.src='images/film.svg';this.alt='Illustration of a film strip and clapperboard';">
-<h3>Stop-Motion Short Film</h3>
+<span class="play-badge" aria-hidden="true">▶</span>
+</div>
+<h3><button type="button" class="video-open">Stop-Motion Short Film</button></h3>
 <p>A stop-motion short I made on my own for my high school motion picture class. I handled the concept, set-up, frame-by-frame shooting and editing.</p>
 <ul class="tags"><li>Film</li><li>Editing</li><li>Solo project</li></ul>
 </article>
@@ -206,6 +219,14 @@
 </section>
 </main>
 
+<dialog id="video-marine-rescue" class="video-modal" aria-label="The Marine Rescue">
+<div class="video-modal-head">
+<h3>The Marine Rescue</h3>
+<button type="button" class="video-close" aria-label="Close video">✕</button>
+</div>
+<video src="images/the-marine-rescue.mp4" controls preload="none" playsinline></video>
+</dialog>
+
 <footer>
 <p>&copy; 2026 Myles Lee · Built by hand with HTML &amp; CSS</p>
 </footer>
@@ -247,6 +268,22 @@ navigator.clipboard.writeText(btn.dataset.email).then(done).catch(fallbackCopy);
 fallbackCopy();
 }
 });
+});
+
+// Video cards: clicking anywhere on the card opens the video pop-up and plays it
+document.querySelectorAll('.project.has-video').forEach((card) => {
+const modal = document.getElementById(card.dataset.video);
+const video = modal.querySelector('video');
+const close = () => modal.close();
+card.addEventListener('click', () => {
+modal.showModal();
+video.play().catch(() => {});
+});
+modal.querySelector('.video-close').addEventListener('click', close);
+// Click the dark area outside the video to close
+modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+// Stop the video whenever the pop-up closes (✕, outside click or Esc)
+modal.addEventListener('close', () => { video.pause(); });
 });
 
 // Skill chips: click to show a description, click again to hide
